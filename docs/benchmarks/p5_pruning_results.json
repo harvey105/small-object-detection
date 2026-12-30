@@ -1,0 +1,3161 @@
+{
+  "stride_audit": {
+    "source": "data\\ai-tod-v2\\annotations\\aitod_val.json",
+    "valid_boxes": 75082,
+    "degenerate_removed": 9,
+    "median_scale_px": 11.83,
+    "mean_scale_px": 12.48,
+    "pct_le_8px": 14.73,
+    "pct_le_16px": 86.89,
+    "pct_lt_32px": 98.32,
+    "count_ge_32px": 1264,
+    "count_gt_64px": 2,
+    "per_stride": {
+      "P2 (stride 4)": {
+        "stride": 4,
+        "grid_at_800": 200,
+        "median_cells_per_axis": 2.958,
+        "sub_cell_count": 760,
+        "sub_cell_pct": 1.01,
+        "marginal_1_to_2_pct": 12.98,
+        "well_resolved_ge2_pct": 86.01
+      },
+      "P3 (stride 8)": {
+        "stride": 8,
+        "grid_at_800": 100,
+        "median_cells_per_axis": 1.479,
+        "sub_cell_count": 10506,
+        "sub_cell_pct": 13.99,
+        "marginal_1_to_2_pct": 72.5,
+        "well_resolved_ge2_pct": 13.5
+      },
+      "P4 (stride 16)": {
+        "stride": 16,
+        "grid_at_800": 50,
+        "median_cells_per_axis": 0.74,
+        "sub_cell_count": 64943,
+        "sub_cell_pct": 86.5,
+        "marginal_1_to_2_pct": 11.82,
+        "well_resolved_ge2_pct": 1.68
+      },
+      "P5 (stride 32)": {
+        "stride": 32,
+        "grid_at_800": 25,
+        "median_cells_per_axis": 0.37,
+        "sub_cell_count": 73818,
+        "sub_cell_pct": 98.32,
+        "marginal_1_to_2_pct": 1.68,
+        "well_resolved_ge2_pct": 0.0
+      }
+    }
+  },
+  "pyramid_benchmark": [
+    {
+      "family": "YOLOv8s",
+      "variant": "Baseline {P3,P4,P5}",
+      "config": "yolov8s.yaml",
+      "strides": [
+        8,
+        16,
+        32
+      ],
+      "grid_cells": 13125,
+      "parameters": 11138696,
+      "param_delta_pct": 0.0,
+      "gflops": 44.777,
+      "gflops_delta_pct": 0.0,
+      "receptive_fields_px": [
+        488,
+        512,
+        512
+      ],
+      "mean_ms": 393.58,
+      "p50_ms": 396.17,
+      "p95_ms": 417.26,
+      "fps": 2.54,
+      "latency_delta_pct": -0.0
+    },
+    {
+      "family": "YOLOv8s",
+      "variant": "Pruned {P3,P4}",
+      "config": "configs/models/yolov8s-p34.yaml",
+      "strides": [
+        8,
+        16
+      ],
+      "grid_cells": 12500,
+      "parameters": 7504192,
+      "param_delta_pct": -32.63,
+      "gflops": 40.228,
+      "gflops_delta_pct": -10.16,
+      "receptive_fields_px": [
+        488,
+        512
+      ],
+      "mean_ms": 363.48,
+      "p50_ms": 351.95,
+      "p95_ms": 413.98,
+      "fps": 2.75,
+      "latency_delta_pct": -7.65
+    },
+    {
+      "family": "YOLOv8s",
+      "variant": "Shifted {P2,P3,P4}-lite",
+      "config": "configs/models/yolov8s-p234-lite.yaml",
+      "strides": [
+        4,
+        8,
+        16
+      ],
+      "grid_cells": 52500,
+      "parameters": 7113480,
+      "param_delta_pct": -36.14,
+      "gflops": 43.336,
+      "gflops_delta_pct": -3.22,
+      "receptive_fields_px": [
+        488,
+        512,
+        512
+      ],
+      "mean_ms": 386.39,
+      "p50_ms": 367.44,
+      "p95_ms": 474.85,
+      "fps": 2.59,
+      "latency_delta_pct": -1.83
+    },
+    {
+      "family": "YOLOv8s",
+      "variant": "Shifted {P2,P3,P4}",
+      "config": "configs/models/yolov8s-p234.yaml",
+      "strides": [
+        4,
+        8,
+        16
+      ],
+      "grid_cells": 52500,
+      "parameters": 7410824,
+      "param_delta_pct": -33.47,
+      "gflops": 53.719,
+      "gflops_delta_pct": 19.97,
+      "receptive_fields_px": [
+        488,
+        512,
+        512
+      ],
+      "mean_ms": 889.37,
+      "p50_ms": 889.73,
+      "p95_ms": 925.54,
+      "fps": 1.12,
+      "latency_delta_pct": 125.97
+    },
+    {
+      "family": "YOLOv8s",
+      "variant": "Full 4-Head {P2,P3,P4,P5}",
+      "config": "configs/models/yolov8s-p2.yaml",
+      "strides": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "grid_cells": 53125,
+      "parameters": 10639056,
+      "param_delta_pct": -4.49,
+      "gflops": 57.76,
+      "gflops_delta_pct": 29.0,
+      "receptive_fields_px": [
+        488,
+        512,
+        512,
+        512
+      ],
+      "mean_ms": 956.3,
+      "p50_ms": 954.6,
+      "p95_ms": 999.85,
+      "fps": 1.05,
+      "latency_delta_pct": 142.97
+    },
+    {
+      "family": "YOLO26s",
+      "variant": "Baseline {P3,P4,P5}",
+      "config": "yolo26s.yaml",
+      "strides": [
+        8,
+        16,
+        32
+      ],
+      "grid_cells": 13125,
+      "parameters": 9954056,
+      "param_delta_pct": 0.0,
+      "gflops": 35.794,
+      "gflops_delta_pct": 0.0,
+      "receptive_fields_px": [
+        512,
+        512,
+        512
+      ],
+      "mean_ms": 453.96,
+      "p50_ms": 452.37,
+      "p95_ms": 473.6,
+      "fps": 2.2,
+      "latency_delta_pct": 0.0
+    },
+    {
+      "family": "YOLO26s",
+      "variant": "Pruned {P3,P4}",
+      "config": "configs/models/yolo26s-p34.yaml",
+      "strides": [
+        8,
+        16
+      ],
+      "grid_cells": 12500,
+      "parameters": 7025136,
+      "param_delta_pct": -29.42,
+      "gflops": 31.819,
+      "gflops_delta_pct": -11.1,
+      "receptive_fields_px": [
+        512,
+        512
+      ],
+      "mean_ms": 435.07,
+      "p50_ms": 435.1,
+      "p95_ms": 492.35,
+      "fps": 2.3,
+      "latency_delta_pct": -4.16
+    },
+    {
+      "family": "YOLO26s",
+      "variant": "Shifted {P2,P3,P4}-lite",
+      "config": "configs/models/yolo26s-p234-lite.yaml",
+      "strides": [
+        4,
+        8,
+        16
+      ],
+      "grid_cells": 52500,
+      "parameters": 6875384,
+      "param_delta_pct": -30.93,
+      "gflops": 33.414,
+      "gflops_delta_pct": -6.65,
+      "receptive_fields_px": [
+        512,
+        512,
+        512
+      ],
+      "mean_ms": 460.32,
+      "p50_ms": 467.25,
+      "p95_ms": 481.74,
+      "fps": 2.17,
+      "latency_delta_pct": 1.4
+    },
+    {
+      "family": "YOLO26s",
+      "variant": "Shifted {P2,P3,P4}",
+      "config": "configs/models/yolo26s-p234.yaml",
+      "strides": [
+        4,
+        8,
+        16
+      ],
+      "grid_cells": 52500,
+      "parameters": 6992776,
+      "param_delta_pct": -29.75,
+      "gflops": 38.227,
+      "gflops_delta_pct": 6.8,
+      "receptive_fields_px": [
+        512,
+        512,
+        512
+      ],
+      "mean_ms": 576.02,
+      "p50_ms": 568.77,
+      "p95_ms": 620.46,
+      "fps": 1.74,
+      "latency_delta_pct": 26.89
+    },
+    {
+      "family": "YOLO26s",
+      "variant": "Full 4-Head {P2,P3,P4,P5}",
+      "config": "configs/models/yolo26s-p2.yaml",
+      "strides": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "grid_cells": 53125,
+      "parameters": 9667104,
+      "param_delta_pct": -2.88,
+      "gflops": 41.882,
+      "gflops_delta_pct": 17.01,
+      "receptive_fields_px": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "mean_ms": 720.14,
+      "p50_ms": 704.41,
+      "p95_ms": 800.21,
+      "fps": 1.39,
+      "latency_delta_pct": 58.64
+    }
+  ],
+  "p5_knockout": {
+    "YOLOv8s": {
+      "weights": "weights/pretrained/yolov8s.pt",
+      "images_evaluated": 50,
+      "total_gt_boxes": 965,
+      "conf_threshold": 0.25,
+      "modes": {
+        "full_p345": {
+          "tp": 40,
+          "fp": 21,
+          "fn": 925,
+          "total_mapped_preds": 61,
+          "total_all_preds": 78,
+          "precision": 0.6557,
+          "recall": 0.0415
+        },
+        "p5_pruned_p34": {
+          "tp": 40,
+          "fp": 19,
+          "fn": 925,
+          "total_mapped_preds": 59,
+          "total_all_preds": 69,
+          "precision": 0.678,
+          "recall": 0.0415
+        },
+        "p3_only": {
+          "tp": 37,
+          "fp": 16,
+          "fn": 928,
+          "total_mapped_preds": 53,
+          "total_all_preds": 56,
+          "precision": 0.6981,
+          "recall": 0.0383
+        },
+        "p4_only": {
+          "tp": 25,
+          "fp": 7,
+          "fn": 940,
+          "total_mapped_preds": 32,
+          "total_all_preds": 41,
+          "precision": 0.7812,
+          "recall": 0.0259
+        },
+        "p5_only": {
+          "tp": 0,
+          "fp": 2,
+          "fn": 965,
+          "total_mapped_preds": 2,
+          "total_all_preds": 9,
+          "precision": 0.0,
+          "recall": 0.0
+        }
+      },
+      "top_examples": [
+        {
+          "image_id": 266,
+          "file_name": "9999982_00000_d_0000123__600_0.png",
+          "num_gt": 16,
+          "p3_count": 3,
+          "p4_count": 3,
+          "p5_count": 1,
+          "p3_preds": [
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                30.963539123535156,
+                494.36590576171875,
+                31.34795379638672,
+                25.0555419921875
+              ],
+              "score": 0.6942062973976135
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                0.14983367919921875,
+                513.353515625,
+                30.823659896850586,
+                26.897216796875
+              ],
+              "score": 0.6512177586555481
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                84.5179443359375,
+                480.54937744140625,
+                20.7073974609375,
+                17.45654296875
+              ],
+              "score": 0.3969186842441559
+            }
+          ],
+          "p4_preds": [
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                30.91126251220703,
+                494.3631591796875,
+                31.063453674316406,
+                25.0504150390625
+              ],
+              "score": 0.6516333222389221
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                0.05365562438964844,
+                513.21240234375,
+                30.536611557006836,
+                26.5303955078125
+              ],
+              "score": 0.4354778528213501
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                84.9023208618164,
+                481.4866943359375,
+                20.0269775390625,
+                16.9007568359375
+              ],
+              "score": 0.277322918176651
+            }
+          ],
+          "p5_preds": [
+            {
+              "coco_cls_id": 5,
+              "coco_cls_name": "bus",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                0.57464599609375,
+                506.4547424316406,
+                181.55621337890625,
+                203.43771362304688
+              ],
+              "score": 0.5373543500900269
+            }
+          ]
+        },
+        {
+          "image_id": 225,
+          "file_name": "9999987_00000_d_0000018__600_0.png",
+          "num_gt": 14,
+          "p3_count": 4,
+          "p4_count": 0,
+          "p5_count": 1,
+          "p3_preds": [
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                80.23957824707031,
+                499.090576171875,
+                7.7581939697265625,
+                20.876708984375
+              ],
+              "score": 0.6059772372245789
+            },
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                11.440593719482422,
+                536.273681640625,
+                11.418022155761719,
+                26.401611328125
+              ],
+              "score": 0.5040956735610962
+            },
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                776.9266357421875,
+                460.9427490234375,
+                8.966796875,
+                14.3721923828125
+              ],
+              "score": 0.4090738296508789
+            },
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                751.405517578125,
+                444.86846923828125,
+                8.060791015625,
+                14.30419921875
+              ],
+              "score": 0.3365195691585541
+            }
+          ],
+          "p4_preds": [],
+          "p5_preds": [
+            {
+              "coco_cls_id": 13,
+              "coco_cls_name": "bench",
+              "aitod_cls": null,
+              "bbox": [
+                248.53857421875,
+                457.34783935546875,
+                293.1474609375,
+                100.33184814453125
+              ],
+              "score": 0.5687168836593628
+            }
+          ]
+        },
+        {
+          "image_id": 469,
+          "file_name": "14577.png",
+          "num_gt": 13,
+          "p3_count": 0,
+          "p4_count": 2,
+          "p5_count": 1,
+          "p3_preds": [],
+          "p4_preds": [
+            {
+              "coco_cls_id": 62,
+              "coco_cls_name": "tv",
+              "aitod_cls": null,
+              "bbox": [
+                441.32403564453125,
+                315.920166015625,
+                131.1378173828125,
+                108.58050537109375
+              ],
+              "score": 0.4314667582511902
+            },
+            {
+              "coco_cls_id": 28,
+              "coco_cls_name": "suitcase",
+              "aitod_cls": null,
+              "bbox": [
+                441.25213623046875,
+                315.752197265625,
+                130.5196533203125,
+                109.1036376953125
+              ],
+              "score": 0.4212062954902649
+            }
+          ],
+          "p5_preds": [
+            {
+              "coco_cls_id": 74,
+              "coco_cls_name": "clock",
+              "aitod_cls": null,
+              "bbox": [
+                512.6242065429688,
+                588.6959228515625,
+                286.3973388671875,
+                210.54736328125
+              ],
+              "score": 0.4858134090900421
+            }
+          ]
+        },
+        {
+          "image_id": 363,
+          "file_name": "2562__1800_0.png",
+          "num_gt": 94,
+          "p3_count": 0,
+          "p4_count": 1,
+          "p5_count": 1,
+          "p3_preds": [],
+          "p4_preds": [
+            {
+              "coco_cls_id": 28,
+              "coco_cls_name": "suitcase",
+              "aitod_cls": null,
+              "bbox": [
+                147.29263305664062,
+                741.0571899414062,
+                89.19580078125,
+                49.0565185546875
+              ],
+              "score": 0.28498974442481995
+            }
+          ],
+          "p5_preds": [
+            {
+              "coco_cls_id": 66,
+              "coco_cls_name": "keyboard",
+              "aitod_cls": null,
+              "bbox": [
+                624.9664306640625,
+                45.1749267578125,
+                174.745849609375,
+                130.18594360351562
+              ],
+              "score": 0.5660890340805054
+            }
+          ]
+        },
+        {
+          "image_id": 364,
+          "file_name": "2142__1200_600.png",
+          "num_gt": 185,
+          "p3_count": 0,
+          "p4_count": 1,
+          "p5_count": 1,
+          "p3_preds": [],
+          "p4_preds": [
+            {
+              "coco_cls_id": 74,
+              "coco_cls_name": "clock",
+              "aitod_cls": null,
+              "bbox": [
+                0.08517265319824219,
+                649.11865234375,
+                20.402225494384766,
+                113.733154296875
+              ],
+              "score": 0.2672336995601654
+            }
+          ],
+          "p5_preds": [
+            {
+              "coco_cls_id": 62,
+              "coco_cls_name": "tv",
+              "aitod_cls": null,
+              "bbox": [
+                310.9814453125,
+                243.88232421875,
+                402.9888916015625,
+                325.01873779296875
+              ],
+              "score": 0.6786196827888489
+            }
+          ]
+        },
+        {
+          "image_id": 601,
+          "file_name": "P2775__1.0__600___1800.png",
+          "num_gt": 8,
+          "p3_count": 0,
+          "p4_count": 0,
+          "p5_count": 2,
+          "p3_preds": [],
+          "p4_preds": [],
+          "p5_preds": [
+            {
+              "coco_cls_id": 76,
+              "coco_cls_name": "scissors",
+              "aitod_cls": null,
+              "bbox": [
+                281.18426513671875,
+                98.1219482421875,
+                176.423583984375,
+                696.4476318359375
+              ],
+              "score": 0.47117096185684204
+            },
+            {
+              "coco_cls_id": 76,
+              "coco_cls_name": "scissors",
+              "aitod_cls": null,
+              "bbox": [
+                87.78604125976562,
+                1.456787109375,
+                355.50775146484375,
+                612.5311279296875
+              ],
+              "score": 0.25044792890548706
+            }
+          ]
+        },
+        {
+          "image_id": 603,
+          "file_name": "1124__1200_1800.png",
+          "num_gt": 84,
+          "p3_count": 0,
+          "p4_count": 1,
+          "p5_count": 1,
+          "p3_preds": [],
+          "p4_preds": [
+            {
+              "coco_cls_id": 74,
+              "coco_cls_name": "clock",
+              "aitod_cls": null,
+              "bbox": [
+                567.5021362304688,
+                128.1534423828125,
+                107.7569580078125,
+                87.93756103515625
+              ],
+              "score": 0.25859248638153076
+            }
+          ],
+          "p5_preds": [
+            {
+              "coco_cls_id": 66,
+              "coco_cls_name": "keyboard",
+              "aitod_cls": null,
+              "bbox": [
+                1.12652587890625,
+                2.790283203125,
+                636.6616821289062,
+                639.3060302734375
+              ],
+              "score": 0.28455230593681335
+            }
+          ]
+        },
+        {
+          "image_id": 593,
+          "file_name": "f6609746f.png",
+          "num_gt": 1,
+          "p3_count": 0,
+          "p4_count": 0,
+          "p5_count": 1,
+          "p3_preds": [],
+          "p4_preds": [],
+          "p5_preds": [
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                181.4501495361328,
+                0.250701904296875,
+                247.87486267089844,
+                156.85635375976562
+              ],
+              "score": 0.4042065143585205
+            }
+          ]
+        },
+        {
+          "image_id": 578,
+          "file_name": "0000244_05400_d_0000012__160_0.png",
+          "num_gt": 84,
+          "p3_count": 25,
+          "p4_count": 16,
+          "p5_count": 0,
+          "p3_preds": [
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                526.12646484375,
+                415.7962646484375,
+                43.623046875,
+                21.7662353515625
+              ],
+              "score": 0.7302265763282776
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                339.5458984375,
+                406.751220703125,
+                22.4085693359375,
+                23.110595703125
+              ],
+              "score": 0.7292375564575195
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                268.2256774902344,
+                426.73773193359375,
+                19.718017578125,
+                24.8626708984375
+              ],
+              "score": 0.6254367828369141
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                591.465576171875,
+                489.75140380859375,
+                55.869384765625,
+                29.74554443359375
+              ],
+              "score": 0.6050023436546326
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                609.1834716796875,
+                513.5255126953125,
+                65.166748046875,
+                26.16796875
+              ],
+              "score": 0.5981143712997437
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                424.7298278808594,
+                405.66448974609375,
+                42.62030029296875,
+                19.714599609375
+              ],
+              "score": 0.5207890868186951
+            },
+            {
+              "coco_cls_id": 7,
+              "coco_cls_name": "truck",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                301.7925109863281,
+                306.66900634765625,
+                15.30194091796875,
+                21.13568115234375
+              ],
+              "score": 0.4340445101261139
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                24.060523986816406,
+                473.7408752441406,
+                49.009132385253906,
+                32.691162109375
+              ],
+              "score": 0.4131873846054077
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                638.725830078125,
+                487.6102294921875,
+                32.15087890625,
+                18.02734375
+              ],
+              "score": 0.3966406583786011
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                67.42466735839844,
+                369.52777099609375,
+                38.7564697265625,
+                18.7664794921875
+              ],
+              "score": 0.36197835206985474
+            },
+            {
+              "coco_cls_id": 7,
+              "coco_cls_name": "truck",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                28.634199142456055,
+                384.5687255859375,
+                51.341569900512695,
+                30.125732421875
+              ],
+              "score": 0.3462366461753845
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                104.71177673339844,
+                410.4691162109375,
+                44.06243896484375,
+                20.882568359375
+              ],
+              "score": 0.32557037472724915
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                585.12890625,
+                463.025146484375,
+                38.930419921875,
+                16.005615234375
+              ],
+              "score": 0.3232914209365845
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                95.52774047851562,
+                432.1379089355469,
+                44.101837158203125,
+                24.87884521484375
+              ],
+              "score": 0.3171376883983612
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                237.10092163085938,
+                313.37835693359375,
+                15.233001708984375,
+                14.509765625
+              ],
+              "score": 0.31463655829429626
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                71.09768676757812,
+                447.9327087402344,
+                51.148956298828125,
+                25.5665283203125
+              ],
+              "score": 0.31204769015312195
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                71.05905151367188,
+                446.85931396484375,
+                28.956146240234375,
+                23.70672607421875
+              ],
+              "score": 0.31106457114219666
+            },
+            {
+              "coco_cls_id": 7,
+              "coco_cls_name": "truck",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                353.15130615234375,
+                499.2619934082031,
+                32.777587890625,
+                39.136199951171875
+              ],
+              "score": 0.29969310760498047
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                322.60650634765625,
+                367.7500305175781,
+                17.9866943359375,
+                18.4715576171875
+              ],
+              "score": 0.2871835231781006
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                3.9568557739257812,
+                510.156494140625,
+                62.41248321533203,
+                30.0506591796875
+              ],
+              "score": 0.28600504994392395
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                205.2296600341797,
+                343.2742919921875,
+                22.658233642578125,
+                22.42138671875
+              ],
+              "score": 0.26861435174942017
+            },
+            {
+              "coco_cls_id": 5,
+              "coco_cls_name": "bus",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                418.0646667480469,
+                378.1956481933594,
+                40.2864990234375,
+                21.25836181640625
+              ],
+              "score": 0.26091268658638
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                131.4698486328125,
+                350.6085205078125,
+                19.0223388671875,
+                17.2308349609375
+              ],
+              "score": 0.26074206829071045
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                352.8046875,
+                499.270751953125,
+                33.12689208984375,
+                39.3411865234375
+              ],
+              "score": 0.2588580548763275
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                127.24459838867188,
+                398.567138671875,
+                37.0323486328125,
+                19.38397216796875
+              ],
+              "score": 0.2556707262992859
+            }
+          ],
+          "p4_preds": [
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                526.1890258789062,
+                415.82928466796875,
+                44.013427734375,
+                21.78228759765625
+              ],
+              "score": 0.6897463798522949
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                339.547607421875,
+                406.623046875,
+                22.365478515625,
+                23.674560546875
+              ],
+              "score": 0.6556271910667419
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                268.0330810546875,
+                426.783203125,
+                20.07275390625,
+                24.81396484375
+              ],
+              "score": 0.6458945870399475
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                608.3690185546875,
+                513.1914672851562,
+                77.008544921875,
+                26.75341796875
+              ],
+              "score": 0.5740653276443481
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                590.8238525390625,
+                490.1375732421875,
+                58.01025390625,
+                29.69677734375
+              ],
+              "score": 0.4419844150543213
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                70.04991149902344,
+                448.70391845703125,
+                51.4232177734375,
+                23.53076171875
+              ],
+              "score": 0.4352806806564331
+            },
+            {
+              "coco_cls_id": 7,
+              "coco_cls_name": "truck",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                29.48516845703125,
+                383.772216796875,
+                50.53919219970703,
+                31.42431640625
+              ],
+              "score": 0.4144071936607361
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                424.28759765625,
+                405.13739013671875,
+                42.3941650390625,
+                20.9869384765625
+              ],
+              "score": 0.39566993713378906
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                104.99958801269531,
+                409.68701171875,
+                43.56617736816406,
+                21.4388427734375
+              ],
+              "score": 0.3594557046890259
+            },
+            {
+              "coco_cls_id": 7,
+              "coco_cls_name": "truck",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                205.08059692382812,
+                343.2536315917969,
+                22.763885498046875,
+                22.41009521484375
+              ],
+              "score": 0.34963878989219666
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                95.52827453613281,
+                431.8148193359375,
+                45.64936828613281,
+                25.53240966796875
+              ],
+              "score": 0.3283289670944214
+            },
+            {
+              "coco_cls_id": 7,
+              "coco_cls_name": "truck",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                301.6639404296875,
+                306.7037353515625,
+                15.6300048828125,
+                21.478515625
+              ],
+              "score": 0.30770450830459595
+            },
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                501.08843994140625,
+                463.41845703125,
+                6.38153076171875,
+                18.0655517578125
+              ],
+              "score": 0.2980582118034363
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                24.455156326293945,
+                473.70050048828125,
+                50.48855400085449,
+                32.744384765625
+              ],
+              "score": 0.2939389944076538
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                68.85462951660156,
+                369.4966735839844,
+                37.42578125,
+                19.44110107421875
+              ],
+              "score": 0.29120540618896484
+            },
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                516.3358764648438,
+                463.1624755859375,
+                7.3345947265625,
+                16.0380859375
+              ],
+              "score": 0.2624038755893707
+            }
+          ],
+          "p5_preds": []
+        },
+        {
+          "image_id": 381,
+          "file_name": "9999981_00000_d_0000154__600_0.png",
+          "num_gt": 60,
+          "p3_count": 6,
+          "p4_count": 4,
+          "p5_count": 0,
+          "p3_preds": [
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                46.849571228027344,
+                602.7022705078125,
+                32.96881103515625,
+                45.97314453125
+              ],
+              "score": 0.5476464629173279
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                316.1419982910156,
+                490.785400390625,
+                51.57958984375,
+                41.643310546875
+              ],
+              "score": 0.3766634166240692
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                141.0266876220703,
+                664.930419921875,
+                31.398284912109375,
+                28.76806640625
+              ],
+              "score": 0.34967151284217834
+            },
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                17.489402770996094,
+                641.4891357421875,
+                22.904449462890625,
+                31.6014404296875
+              ],
+              "score": 0.3175557255744934
+            },
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                105.5166015625,
+                698.568603515625,
+                37.09898376464844,
+                44.817138671875
+              ],
+              "score": 0.302873820066452
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                365.67218017578125,
+                560.6229858398438,
+                26.16943359375,
+                27.0794677734375
+              ],
+              "score": 0.26621922850608826
+            }
+          ],
+          "p4_preds": [
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                315.789794921875,
+                490.8856201171875,
+                52.0579833984375,
+                42.19171142578125
+              ],
+              "score": 0.5225562453269958
+            },
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                46.64220428466797,
+                602.2193603515625,
+                32.882057189941406,
+                46.2158203125
+              ],
+              "score": 0.4538481533527374
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                298.11956787109375,
+                568.376708984375,
+                72.12933349609375,
+                63.029052734375
+              ],
+              "score": 0.3848148286342621
+            },
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                105.68562316894531,
+                698.244384765625,
+                37.163970947265625,
+                47.227294921875
+              ],
+              "score": 0.3202765882015228
+            }
+          ],
+          "p5_preds": []
+        }
+      ]
+    },
+    "YOLO26s": {
+      "weights": "weights/pretrained/yolo26s.pt",
+      "images_evaluated": 50,
+      "total_gt_boxes": 965,
+      "conf_threshold": 0.25,
+      "modes": {
+        "full_p345": {
+          "tp": 51,
+          "fp": 40,
+          "fn": 914,
+          "total_mapped_preds": 91,
+          "total_all_preds": 100,
+          "precision": 0.5604,
+          "recall": 0.0528
+        },
+        "p5_pruned_p34": {
+          "tp": 48,
+          "fp": 33,
+          "fn": 917,
+          "total_mapped_preds": 81,
+          "total_all_preds": 87,
+          "precision": 0.5926,
+          "recall": 0.0497
+        },
+        "p3_only": {
+          "tp": 45,
+          "fp": 23,
+          "fn": 920,
+          "total_mapped_preds": 68,
+          "total_all_preds": 68,
+          "precision": 0.6618,
+          "recall": 0.0466
+        },
+        "p4_only": {
+          "tp": 34,
+          "fp": 22,
+          "fn": 931,
+          "total_mapped_preds": 56,
+          "total_all_preds": 62,
+          "precision": 0.6071,
+          "recall": 0.0352
+        },
+        "p5_only": {
+          "tp": 5,
+          "fp": 12,
+          "fn": 960,
+          "total_mapped_preds": 17,
+          "total_all_preds": 21,
+          "precision": 0.2941,
+          "recall": 0.0052
+        }
+      },
+      "top_examples": [
+        {
+          "image_id": 578,
+          "file_name": "0000244_05400_d_0000012__160_0.png",
+          "num_gt": 84,
+          "p3_count": 32,
+          "p4_count": 24,
+          "p5_count": 1,
+          "p3_preds": [
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                103.96943664550781,
+                408.3863525390625,
+                44.29612731933594,
+                22.8851318359375
+              ],
+              "score": 0.7596014142036438
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                339.9925537109375,
+                407.09783935546875,
+                21.37933349609375,
+                22.9732666015625
+              ],
+              "score": 0.6425737738609314
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                424.33453369140625,
+                405.1494140625,
+                43.43414306640625,
+                20.527099609375
+              ],
+              "score": 0.6281192302703857
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                610.409423828125,
+                513.0911865234375,
+                59.572509765625,
+                27.42626953125
+              ],
+              "score": 0.6279253363609314
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                268.59808349609375,
+                426.3262634277344,
+                19.3697509765625,
+                25.5179443359375
+              ],
+              "score": 0.6099156141281128
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                526.903076171875,
+                416.3112487792969,
+                43.74365234375,
+                21.07647705078125
+              ],
+              "score": 0.5906918048858643
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                416.579345703125,
+                373.05706787109375,
+                42.0865478515625,
+                26.5660400390625
+              ],
+              "score": 0.561484158039093
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                131.99435424804688,
+                350.85235595703125,
+                17.8743896484375,
+                16.447998046875
+              ],
+              "score": 0.5461264252662659
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                322.87725830078125,
+                367.885986328125,
+                18.01416015625,
+                19.21728515625
+              ],
+              "score": 0.5419332981109619
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                336.77447509765625,
+                313.92327880859375,
+                11.815185546875,
+                14.1385498046875
+              ],
+              "score": 0.5010242462158203
+            },
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                500.79736328125,
+                463.76531982421875,
+                5.7708740234375,
+                17.9755859375
+              ],
+              "score": 0.4838232100009918
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                66.11651611328125,
+                369.50091552734375,
+                39.628814697265625,
+                19.9046630859375
+              ],
+              "score": 0.4543343186378479
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                124.16795349121094,
+                397.17706298828125,
+                40.1397705078125,
+                19.35498046875
+              ],
+              "score": 0.44408392906188965
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                71.8282470703125,
+                446.79736328125,
+                51.010955810546875,
+                26.6025390625
+              ],
+              "score": 0.43254926800727844
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                205.1254119873047,
+                342.4674072265625,
+                23.233306884765625,
+                23.9306640625
+              ],
+              "score": 0.4286320209503174
+            },
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                309.2450256347656,
+                378.8463134765625,
+                5.71490478515625,
+                14.24273681640625
+              ],
+              "score": 0.4261074960231781
+            },
+            {
+              "coco_cls_id": 7,
+              "coco_cls_name": "truck",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                354.7703857421875,
+                499.33416748046875,
+                29.4561767578125,
+                39.2742919921875
+              ],
+              "score": 0.4037172496318817
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                150.45590209960938,
+                336.82220458984375,
+                23.05706787109375,
+                14.85546875
+              ],
+              "score": 0.39696046710014343
+            },
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                516.6414794921875,
+                462.89410400390625,
+                6.385009765625,
+                16.263916015625
+              ],
+              "score": 0.37738916277885437
+            },
+            {
+              "coco_cls_id": 7,
+              "coco_cls_name": "truck",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                301.56683349609375,
+                307.27740478515625,
+                15.4371337890625,
+                20.93701171875
+              ],
+              "score": 0.36183103919029236
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                24.478355407714844,
+                474.30975341796875,
+                47.8251953125,
+                31.4393310546875
+              ],
+              "score": 0.3422372043132782
+            },
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                311.68341064453125,
+                405.7991943359375,
+                7.7156982421875,
+                16.2496337890625
+              ],
+              "score": 0.3219238519668579
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                92.89082336425781,
+                435.3604431152344,
+                47.1748046875,
+                21.87164306640625
+              ],
+              "score": 0.31760358810424805
+            },
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                495.5018310546875,
+                388.8049011230469,
+                7.3575439453125,
+                14.7701416015625
+              ],
+              "score": 0.2925634980201721
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                2.0554962158203125,
+                510.0873718261719,
+                63.42626953125,
+                30.266387939453125
+              ],
+              "score": 0.28291961550712585
+            },
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                532.282470703125,
+                482.75701904296875,
+                8.1544189453125,
+                22.24176025390625
+              ],
+              "score": 0.2754634618759155
+            },
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                320.3894958496094,
+                490.1325988769531,
+                8.0020751953125,
+                19.916015625
+              ],
+              "score": 0.2749384343624115
+            },
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                530.0096435546875,
+                482.87542724609375,
+                10.2303466796875,
+                24.5140380859375
+              ],
+              "score": 0.27403518557548523
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                355.1651611328125,
+                499.29473876953125,
+                28.9642333984375,
+                39.25341796875
+              ],
+              "score": 0.2716362476348877
+            },
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                321.2073974609375,
+                325.52239990234375,
+                4.715576171875,
+                10.7938232421875
+              ],
+              "score": 0.26543936133384705
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                83.97430419921875,
+                448.9462890625,
+                39.024505615234375,
+                23.645263671875
+              ],
+              "score": 0.257601797580719
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                595.6380615234375,
+                491.8165283203125,
+                51.9530029296875,
+                27.54241943359375
+              ],
+              "score": 0.2549128830432892
+            }
+          ],
+          "p4_preds": [
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                104.57742309570312,
+                408.0616760253906,
+                43.255157470703125,
+                22.59722900390625
+              ],
+              "score": 0.6884250640869141
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                268.6195068359375,
+                426.2707214355469,
+                19.57232666015625,
+                25.4908447265625
+              ],
+              "score": 0.6413962244987488
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                424.40277099609375,
+                405.42926025390625,
+                43.35107421875,
+                19.88983154296875
+              ],
+              "score": 0.5987042784690857
+            },
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                500.8780517578125,
+                463.8282470703125,
+                5.5806884765625,
+                18.080078125
+              ],
+              "score": 0.5468152165412903
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                131.9142608642578,
+                350.9806213378906,
+                18.0294189453125,
+                16.18408203125
+              ],
+              "score": 0.510309636592865
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                610.1705932617188,
+                512.8602294921875,
+                59.936279296875,
+                27.596435546875
+              ],
+              "score": 0.5085068941116333
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                339.8459167480469,
+                406.83819580078125,
+                21.31072998046875,
+                23.14788818359375
+              ],
+              "score": 0.4889034330844879
+            },
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                516.7379150390625,
+                462.9072570800781,
+                6.668701171875,
+                16.30548095703125
+              ],
+              "score": 0.448777973651886
+            },
+            {
+              "coco_cls_id": 7,
+              "coco_cls_name": "truck",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                30.12395477294922,
+                385.2624206542969,
+                49.648536682128906,
+                29.70513916015625
+              ],
+              "score": 0.43965357542037964
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                526.5147705078125,
+                416.0341491699219,
+                44.417724609375,
+                21.494140625
+              ],
+              "score": 0.42833054065704346
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                71.88154602050781,
+                447.12335205078125,
+                50.982025146484375,
+                25.5284423828125
+              ],
+              "score": 0.40446585416793823
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                123.84806060791016,
+                397.8756408691406,
+                40.17284393310547,
+                18.94195556640625
+              ],
+              "score": 0.36430877447128296
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                150.67626953125,
+                336.71453857421875,
+                21.9384765625,
+                15.0150146484375
+              ],
+              "score": 0.3640318512916565
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                416.74444580078125,
+                372.70562744140625,
+                42.14898681640625,
+                27.27294921875
+              ],
+              "score": 0.36148184537887573
+            },
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                309.13726806640625,
+                378.84234619140625,
+                5.74261474609375,
+                14.6383056640625
+              ],
+              "score": 0.3593619763851166
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                63.09937286376953,
+                369.4029541015625,
+                42.79188537597656,
+                20.2740478515625
+              ],
+              "score": 0.35208234190940857
+            },
+            {
+              "coco_cls_id": 7,
+              "coco_cls_name": "truck",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                354.9961242675781,
+                499.236328125,
+                29.2752685546875,
+                39.179931640625
+              ],
+              "score": 0.3482426404953003
+            },
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                530.5463256835938,
+                482.7535095214844,
+                9.62548828125,
+                25.04656982421875
+              ],
+              "score": 0.31226781010627747
+            },
+            {
+              "coco_cls_id": 7,
+              "coco_cls_name": "truck",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                205.37281799316406,
+                342.382568359375,
+                22.819580078125,
+                23.59478759765625
+              ],
+              "score": 0.29867812991142273
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                323.00982666015625,
+                367.94073486328125,
+                17.980712890625,
+                18.792724609375
+              ],
+              "score": 0.27842479944229126
+            },
+            {
+              "coco_cls_id": 5,
+              "coco_cls_name": "bus",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                77.3109130859375,
+                500.061767578125,
+                43.27740478515625,
+                39.8475341796875
+              ],
+              "score": 0.27743321657180786
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                595.3113403320312,
+                491.19970703125,
+                54.3409423828125,
+                28.6702880859375
+              ],
+              "score": 0.27113237977027893
+            },
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                310.80291748046875,
+                405.53607177734375,
+                8.6685791015625,
+                17.040771484375
+              ],
+              "score": 0.2698197364807129
+            },
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                320.6006774902344,
+                489.7808837890625,
+                7.83135986328125,
+                20.2108154296875
+              ],
+              "score": 0.26157206296920776
+            }
+          ],
+          "p5_preds": [
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                268.6864929199219,
+                425.076171875,
+                19.58160400390625,
+                26.65625
+              ],
+              "score": 0.4504441022872925
+            }
+          ]
+        },
+        {
+          "image_id": 509,
+          "file_name": "9999984_00000_d_0000105__600_250.png",
+          "num_gt": 14,
+          "p3_count": 9,
+          "p4_count": 10,
+          "p5_count": 4,
+          "p3_preds": [
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                272.21539306640625,
+                255.18316650390625,
+                24.96234130859375,
+                23.268310546875
+              ],
+              "score": 0.5648021101951599
+            },
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                567.4439697265625,
+                414.85797119140625,
+                21.3572998046875,
+                23.36602783203125
+              ],
+              "score": 0.4852866530418396
+            },
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                204.76278686523438,
+                146.0357208251953,
+                37.81536865234375,
+                29.041748046875
+              ],
+              "score": 0.47868019342422485
+            },
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                225.0860595703125,
+                429.0848388671875,
+                28.103271484375,
+                43.665283203125
+              ],
+              "score": 0.4355596601963043
+            },
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                168.60202026367188,
+                123.17156219482422,
+                22.42376708984375,
+                16.53467559814453
+              ],
+              "score": 0.3591580092906952
+            },
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                118.6651611328125,
+                114.75587463378906,
+                25.489227294921875,
+                46.290924072265625
+              ],
+              "score": 0.33720266819000244
+            },
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                551.432373046875,
+                402.0836181640625,
+                22.484375,
+                20.91448974609375
+              ],
+              "score": 0.3291042149066925
+            },
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                104.21041870117188,
+                264.5968933105469,
+                50.3282470703125,
+                36.2386474609375
+              ],
+              "score": 0.3220142126083374
+            },
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                225.7738037109375,
+                429.13446044921875,
+                27.28564453125,
+                31.130126953125
+              ],
+              "score": 0.3151795268058777
+            }
+          ],
+          "p4_preds": [
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                272.27838134765625,
+                255.28729248046875,
+                24.66796875,
+                23.38873291015625
+              ],
+              "score": 0.5794573426246643
+            },
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                104.46804809570312,
+                264.302978515625,
+                50.181488037109375,
+                36.3414306640625
+              ],
+              "score": 0.5764527916908264
+            },
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                224.51840209960938,
+                428.98846435546875,
+                28.5648193359375,
+                44.4373779296875
+              ],
+              "score": 0.5610793232917786
+            },
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                168.34210205078125,
+                123.0494384765625,
+                22.64910888671875,
+                16.6201171875
+              ],
+              "score": 0.509580135345459
+            },
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                203.91317749023438,
+                144.66464233398438,
+                38.55560302734375,
+                30.470703125
+              ],
+              "score": 0.5017738342285156
+            },
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                18.738807678222656,
+                451.0252685546875,
+                47.738243103027344,
+                54.39044189453125
+              ],
+              "score": 0.4671007990837097
+            },
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                551.60302734375,
+                402.04083251953125,
+                37.3587646484375,
+                36.27850341796875
+              ],
+              "score": 0.40990501642227173
+            },
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                530.4784545898438,
+                724.2357177734375,
+                47.80859375,
+                64.844970703125
+              ],
+              "score": 0.4024694263935089
+            },
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                86.60591125488281,
+                114.40998077392578,
+                57.742401123046875,
+                46.97716522216797
+              ],
+              "score": 0.34386375546455383
+            },
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                22.003904342651367,
+                135.0499267578125,
+                49.56213569641113,
+                41.6983642578125
+              ],
+              "score": 0.29802829027175903
+            }
+          ],
+          "p5_preds": [
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                104.07064056396484,
+                264.4177551269531,
+                50.32581329345703,
+                35.777587890625
+              ],
+              "score": 0.5717228055000305
+            },
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                224.24935913085938,
+                428.97991943359375,
+                28.57525634765625,
+                44.4208984375
+              ],
+              "score": 0.46529221534729004
+            },
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                551.5521240234375,
+                401.65802001953125,
+                36.966552734375,
+                36.74078369140625
+              ],
+              "score": 0.4086665213108063
+            },
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                530.7725830078125,
+                723.994873046875,
+                47.111572265625,
+                64.9940185546875
+              ],
+              "score": 0.34752336144447327
+            }
+          ]
+        },
+        {
+          "image_id": 381,
+          "file_name": "9999981_00000_d_0000154__600_0.png",
+          "num_gt": 60,
+          "p3_count": 6,
+          "p4_count": 10,
+          "p5_count": 4,
+          "p3_preds": [
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                16.061687469482422,
+                640.53369140625,
+                24.996990203857422,
+                35.12451171875
+              ],
+              "score": 0.5031297206878662
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                315.13177490234375,
+                489.8201904296875,
+                47.4892578125,
+                42.38916015625
+              ],
+              "score": 0.48608094453811646
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                378.95770263671875,
+                464.2197570800781,
+                29.24853515625,
+                27.2369384765625
+              ],
+              "score": 0.4037514328956604
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                316.86358642578125,
+                455.44354248046875,
+                36.6046142578125,
+                30.029296875
+              ],
+              "score": 0.3135767877101898
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                376.16448974609375,
+                391.0722351074219,
+                34.942626953125,
+                32.9573974609375
+              ],
+              "score": 0.308564692735672
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                359.50439453125,
+                440.8955078125,
+                34.2088623046875,
+                32.1851806640625
+              ],
+              "score": 0.29600638151168823
+            }
+          ],
+          "p4_preds": [
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                314.9230041503906,
+                489.9285888671875,
+                48.5306396484375,
+                42.04150390625
+              ],
+              "score": 0.4632727801799774
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                376.59271240234375,
+                463.6746826171875,
+                31.97607421875,
+                28.2525634765625
+              ],
+              "score": 0.4583839476108551
+            },
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                14.678967475891113,
+                640.3258056640625,
+                26.740805625915527,
+                36.843017578125
+              ],
+              "score": 0.4116027355194092
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                0.023284912109375,
+                680.663818359375,
+                23.012535095214844,
+                28.9656982421875
+              ],
+              "score": 0.36036044359207153
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                359.5950927734375,
+                440.55902099609375,
+                34.2469482421875,
+                31.96026611328125
+              ],
+              "score": 0.358381986618042
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                316.951904296875,
+                455.09796142578125,
+                36.556396484375,
+                30.6510009765625
+              ],
+              "score": 0.3049068748950958
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                128.20608520507812,
+                629.8990478515625,
+                139.456787109375,
+                102.720947265625
+              ],
+              "score": 0.2876933515071869
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                376.21197509765625,
+                390.802734375,
+                35.135009765625,
+                33.037109375
+              ],
+              "score": 0.2783399224281311
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                297.42822265625,
+                568.1466064453125,
+                80.9324951171875,
+                69.7218017578125
+              ],
+              "score": 0.2728298008441925
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                397.51947021484375,
+                417.638427734375,
+                35.9593505859375,
+                30.56787109375
+              ],
+              "score": 0.25554409623146057
+            }
+          ],
+          "p5_preds": [
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                126.36318969726562,
+                630.14599609375,
+                142.07916259765625,
+                113.8489990234375
+              ],
+              "score": 0.3946622312068939
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                241.0544891357422,
+                531.5487060546875,
+                38.18128967285156,
+                35.175048828125
+              ],
+              "score": 0.341147780418396
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                291.32684326171875,
+                560.1497802734375,
+                100.888916015625,
+                80.89697265625
+              ],
+              "score": 0.31373363733291626
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                433.4289855957031,
+                400.63848876953125,
+                43.71759033203125,
+                40.5797119140625
+              ],
+              "score": 0.2911877930164337
+            }
+          ]
+        },
+        {
+          "image_id": 267,
+          "file_name": "9999955_00000_d_0000046__600_0.png",
+          "num_gt": 52,
+          "p3_count": 5,
+          "p4_count": 5,
+          "p5_count": 3,
+          "p3_preds": [
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                144.24993896484375,
+                190.7506866455078,
+                12.53350830078125,
+                14.82830810546875
+              ],
+              "score": 0.7067028284072876
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                65.77311706542969,
+                222.76129150390625,
+                12.203460693359375,
+                13.25469970703125
+              ],
+              "score": 0.5246776938438416
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                560.10595703125,
+                681.5262451171875,
+                16.292236328125,
+                10.94921875
+              ],
+              "score": 0.4620794951915741
+            },
+            {
+              "coco_cls_id": 5,
+              "coco_cls_name": "bus",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                57.34442901611328,
+                741.344482421875,
+                31.6654052734375,
+                46.1627197265625
+              ],
+              "score": 0.41933000087738037
+            },
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                572.16455078125,
+                745.6145629882812,
+                13.205810546875,
+                30.252685546875
+              ],
+              "score": 0.3054981827735901
+            }
+          ],
+          "p4_preds": [
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                144.2973175048828,
+                190.84625244140625,
+                12.538421630859375,
+                14.83197021484375
+              ],
+              "score": 0.5961155891418457
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                66.04203796386719,
+                222.83609008789062,
+                11.734237670898438,
+                13.06121826171875
+              ],
+              "score": 0.4125664532184601
+            },
+            {
+              "coco_cls_id": 6,
+              "coco_cls_name": "train",
+              "aitod_cls": null,
+              "bbox": [
+                0.10387802124023438,
+                504.49365234375,
+                25.37571907043457,
+                63.1168212890625
+              ],
+              "score": 0.39299798011779785
+            },
+            {
+              "coco_cls_id": 6,
+              "coco_cls_name": "train",
+              "aitod_cls": null,
+              "bbox": [
+                129.56881713867188,
+                511.64923095703125,
+                23.3916015625,
+                42.513916015625
+              ],
+              "score": 0.33297282457351685
+            },
+            {
+              "coco_cls_id": 5,
+              "coco_cls_name": "bus",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                57.5965576171875,
+                741.3193359375,
+                31.490631103515625,
+                45.969970703125
+              ],
+              "score": 0.3311045169830322
+            }
+          ],
+          "p5_preds": [
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                122.1065902709961,
+                696.2929077148438,
+                30.27655792236328,
+                62.8787841796875
+              ],
+              "score": 0.46226346492767334
+            },
+            {
+              "coco_cls_id": 5,
+              "coco_cls_name": "bus",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                0.036579132080078125,
+                504.49407958984375,
+                25.72842788696289,
+                63.1741943359375
+              ],
+              "score": 0.38179248571395874
+            },
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                71.29191589355469,
+                667.6997680664062,
+                27.623504638671875,
+                58.25732421875
+              ],
+              "score": 0.33242765069007874
+            }
+          ]
+        },
+        {
+          "image_id": 225,
+          "file_name": "9999987_00000_d_0000018__600_0.png",
+          "num_gt": 14,
+          "p3_count": 7,
+          "p4_count": 2,
+          "p5_count": 1,
+          "p3_preds": [
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                80.6463394165039,
+                499.00689697265625,
+                7.440673828125,
+                21.5533447265625
+              ],
+              "score": 0.6609169840812683
+            },
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                12.57077693939209,
+                536.3240966796875,
+                9.50240421295166,
+                26.59423828125
+              ],
+              "score": 0.6586863994598389
+            },
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                777.2706298828125,
+                460.7145690917969,
+                8.852783203125,
+                14.3121337890625
+              ],
+              "score": 0.48440438508987427
+            },
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                93.31965637207031,
+                423.3310546875,
+                5.5253753662109375,
+                11.7806396484375
+              ],
+              "score": 0.39932429790496826
+            },
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                422.81292724609375,
+                385.84222412109375,
+                5.69677734375,
+                13.06610107421875
+              ],
+              "score": 0.2813276946544647
+            },
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                321.03265380859375,
+                353.530517578125,
+                7.58380126953125,
+                19.890869140625
+              ],
+              "score": 0.26472315192222595
+            },
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                0.014507770538330078,
+                444.4886169433594,
+                7.512387752532959,
+                37.99578857421875
+              ],
+              "score": 0.2523052394390106
+            }
+          ],
+          "p4_preds": [
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                80.77867126464844,
+                498.98126220703125,
+                7.2474212646484375,
+                21.62518310546875
+              ],
+              "score": 0.4682183265686035
+            },
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                422.81951904296875,
+                385.8819580078125,
+                5.9576416015625,
+                12.945068359375
+              ],
+              "score": 0.3328858017921448
+            }
+          ],
+          "p5_preds": [
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                12.320865631103516,
+                535.6331787109375,
+                10.443492889404297,
+                27.677001953125
+              ],
+              "score": 0.6025794744491577
+            }
+          ]
+        },
+        {
+          "image_id": 300,
+          "file_name": "18496.png",
+          "num_gt": 2,
+          "p3_count": 0,
+          "p4_count": 2,
+          "p5_count": 1,
+          "p3_preds": [],
+          "p4_preds": [
+            {
+              "coco_cls_id": 9,
+              "coco_cls_name": "traffic light",
+              "aitod_cls": null,
+              "bbox": [
+                710.3636474609375,
+                624.838623046875,
+                41.762451171875,
+                57.022216796875
+              ],
+              "score": 0.30817559361457825
+            },
+            {
+              "coco_cls_id": 9,
+              "coco_cls_name": "traffic light",
+              "aitod_cls": null,
+              "bbox": [
+                681.6815185546875,
+                608.8486938476562,
+                70.77734375,
+                73.27880859375
+              ],
+              "score": 0.2775762379169464
+            }
+          ],
+          "p5_preds": [
+            {
+              "coco_cls_id": 9,
+              "coco_cls_name": "traffic light",
+              "aitod_cls": null,
+              "bbox": [
+                680.9017944335938,
+                608.5870361328125,
+                71.3092041015625,
+                73.71142578125
+              ],
+              "score": 0.3042225241661072
+            }
+          ]
+        },
+        {
+          "image_id": 9,
+          "file_name": "1036__600_0.png",
+          "num_gt": 15,
+          "p3_count": 1,
+          "p4_count": 0,
+          "p5_count": 1,
+          "p3_preds": [
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                777.4185180664062,
+                506.349853515625,
+                22.389404296875,
+                34.0794677734375
+              ],
+              "score": 0.25374433398246765
+            }
+          ],
+          "p4_preds": [],
+          "p5_preds": [
+            {
+              "coco_cls_id": 2,
+              "coco_cls_name": "car",
+              "aitod_cls": "vehicle",
+              "bbox": [
+                2.59844970703125,
+                0.0,
+                722.4559936523438,
+                731.659423828125
+              ],
+              "score": 0.28854238986968994
+            }
+          ]
+        },
+        {
+          "image_id": 601,
+          "file_name": "P2775__1.0__600___1800.png",
+          "num_gt": 8,
+          "p3_count": 0,
+          "p4_count": 0,
+          "p5_count": 2,
+          "p3_preds": [],
+          "p4_preds": [],
+          "p5_preds": [
+            {
+              "coco_cls_id": 6,
+              "coco_cls_name": "train",
+              "aitod_cls": null,
+              "bbox": [
+                118.9010009765625,
+                0.0,
+                674.955322265625,
+                717.3489990234375
+              ],
+              "score": 0.6199922561645508
+            },
+            {
+              "coco_cls_id": 76,
+              "coco_cls_name": "scissors",
+              "aitod_cls": null,
+              "bbox": [
+                159.26597595214844,
+                8.0601806640625,
+                302.14198303222656,
+                759.6981201171875
+              ],
+              "score": 0.2598007023334503
+            }
+          ]
+        },
+        {
+          "image_id": 86,
+          "file_name": "15195.png",
+          "num_gt": 7,
+          "p3_count": 0,
+          "p4_count": 0,
+          "p5_count": 1,
+          "p3_preds": [],
+          "p4_preds": [],
+          "p5_preds": [
+            {
+              "coco_cls_id": 6,
+              "coco_cls_name": "train",
+              "aitod_cls": null,
+              "bbox": [
+                349.5621337890625,
+                154.21923828125,
+                188.00933837890625,
+                104.873779296875
+              ],
+              "score": 0.25567418336868286
+            }
+          ]
+        },
+        {
+          "image_id": 150,
+          "file_name": "70b0ed5fc.png",
+          "num_gt": 1,
+          "p3_count": 0,
+          "p4_count": 0,
+          "p5_count": 1,
+          "p3_preds": [],
+          "p4_preds": [],
+          "p5_preds": [
+            {
+              "coco_cls_id": 0,
+              "coco_cls_name": "person",
+              "aitod_cls": "person",
+              "bbox": [
+                26.90283203125,
+                6.07525634765625,
+                723.6148681640625,
+                680.1578369140625
+              ],
+              "score": 0.5659735798835754
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

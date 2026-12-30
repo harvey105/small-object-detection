@@ -1,6 +1,10 @@
-<h1 align="center">DSEB 65A - Group 1 - Tiny Object Detection in Aerial Imagery</h1>
+<h1 align="center">Tiny Object Detection in Aerial Imagery — AI-TOD-v2 Benchmark &amp; P5-Pruning Extension</h1>
 
-Aerial imagery makes it possible to survey roads, buildings, and coastlines in a single frame, but people and vehicles may occupy only a few pixels. Downsampling can compress these objects into roughly one feature-map cell, and a small box shift can determine whether a detection counts as correct. This project starts by measuring the scale and class distribution of AI-TOD-v2, then benchmarks two YOLO detectors, tests ways to preserve spatial detail during training and inference, and uses size-specific metrics and error analysis to explain the accuracy and latency trade-offs.
+> **Personal Portfolio Fork (`harvey105`)** of [DSEB 65A — Group 1 (`miles2542/small-object-detection`)](https://github.com/miles2542/small-object-detection).  
+> **My Role in the Original Study:** Micro-scale baseline evaluation (`AP_vt` / `AP_t` / `AP_s` / `AP_m`), degradation tables & charts, technical README authoring, architecture diagrams, and qualitative error visualizations.  
+> **My Independent Post-Defense Extension (this fork):** Direct empirical investigation of **P5-head pruning (`{P3,P4}`)**, **pyramid shifting (`{P2,P3,P4}`)**, and a **channel-trimmed `{P2,P3,P4}-lite` optimization** across YOLOv8s and YOLO26s — complete with 6 new model YAMLs, a forward-hook head-attribution engine (`src/models/p5_study.py`), an executed analysis notebook ([`notebooks/p5_pruning_and_pyramid_ablation.ipynb`](notebooks/p5_pruning_and_pyramid_ablation.ipynb)), full benchmark report ([`docs/benchmarks/p5_pruning_ablation.md`](docs/benchmarks/p5_pruning_ablation.md)), and 8 unit tests.
+
+Aerial imagery makes it possible to survey roads, buildings, and coastlines in a single frame, but people and vehicles may occupy only a few pixels. Downsampling can compress these objects into roughly one feature-map cell, and a small box shift can determine whether a detection counts as correct. This project starts by measuring the scale and class distribution of AI-TOD-v2, then benchmarks two YOLO detectors, tests ways to preserve spatial detail during training and inference, uses size-specific metrics and error analysis to explain accuracy and latency trade-offs, and extends the architecture study by diagnosing and pruning the stride-32 `P5` detection head.
 
 <p align="center">
   <img alt="Python 3.10+" src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&amp;logo=python&amp;logoColor=white">
@@ -12,6 +16,7 @@ Aerial imagery makes it possible to survey roads, buildings, and coastlines in a
 
 ## Table of Contents
 
+- [Fork Extension: P5-Pruning & Micro-Shifted Pyramid Optimization](#fork-extension-p5-pruning--micro-shifted-pyramid-optimization)
 1. [Project Workflow](#1-project-workflow)
 2. [Dataset and Preparation](#2-dataset-and-preparation)
 3. [Model Design and Interventions](#3-model-design-and-interventions)
@@ -21,6 +26,32 @@ Aerial imagery makes it possible to survey roads, buildings, and coastlines in a
 7. [End-to-End Pipeline Execution (Reproducibility Guide)](#7-end-to-end-pipeline-execution-reproducibility-guide)
 8. [Repository Map and Supplementary Notes](#8-repository-map-and-supplementary-notes)
 9. [Authors and License](#9-authors-and-license)
+
+## Fork Extension: P5-Pruning & Micro-Shifted Pyramid Optimization
+
+During oral defense, our instructor raised a compelling architectural question that went untested in the original group submission:
+
+> *"Since ~98% of AI-TOD-v2 targets are smaller than a single stride-32 `P5` cell (`32 × 32 px`), what happens if we turn off/prune the `P5` detection head (`{P3,P4}`), or replace `P5` with `P2` (`{P2,P3,P4}`)?"*
+
+Rather than relying on intuition, this fork investigates the question quantitatively across **10 model topologies (`YOLOv8s` & `YOLO26s`)**, **75,082 validation boxes**, and **non-destructive forward-hook P5 knock-out** on real aerial scenes:
+
+| Key Finding | Quantitative Evidence |
+| --- | --- |
+| **1. `P5` Spatial Collapse** | **`98.32%`** (`73,818 / 75,082`) of AI-TOD-v2 val boxes are smaller than 1 stride-32 cell (median `0.37` cells/axis); only **`2`** boxes exceed `64 px` (`0.00%` well-resolved). |
+| **2. Pruning `P5` (`{P3,P4}`) Cuts ~31% Params Without Losing Receptive Field** | Keeping backbone stage 5 + `SPPF`/`C2PSA` while removing only the `P5` PAN/head branch preserves full `488–512 px` receptive fields while cutting **`-32.6%` params / `-10.2%` GFLOPs / `-7.7%` CPU ms** (YOLOv8s) and **`-29.4%` params / `-11.1%` GFLOPs / `-4.2%` CPU ms** (YOLO26s). |
+| **3. Proposed `{P2,P3,P4}-lite` Solves the Parameter–FLOPs Paradox** | Naively swapping `P5 → P2` (`128`-ch) cuts params `-30%` to `-33%` yet spikes CPU latency by `+126%` (YOLOv8s) / `+27%` (YOLO26s) due to `P2`'s `64×` larger `200×200` grid. Trimming `P2` neck width (`128 → 64` ch) delivers **`-36.1%` params, `-3.2%` GFLOPs, `-1.8%` CPU ms** on YOLOv8s and **`-30.9%` params, `-6.7%` GFLOPs, `+1.4%` CPU ms** on YOLO26s — **lighter and lower-FLOPs than baseline** while retaining a stride-4 `P2` grid (`2.47×` / `1.56×` faster than 4-head P2). |
+| **4. Direct P5 Knock-Out Confirms Low Signal-to-Noise** | Masking `P5` logits live on 50 stratified val frames (`965` GT, COCO-pretrained): YOLOv8s `P5-only` produces **`0` TPs (`0.0%` precision)**, and knocking out `P5` keeps `40/40` TPs while lifting precision `65.6% → 67.8%`; YOLO26s `P5-only` yields `29.4%` precision (`< half` of `P3`/`P4`), and knock-out lifts precision `56.0% → 59.3%` (`-7` FPs, `-3` TPs). |
+
+[![Parameter–FLOPs–Latency tradeoff across 5 pyramid variants for YOLOv8s and YOLO26s](assets/ablation/p5_pyramid_efficiency_tradeoff.png)](assets/ablation/p5_pyramid_efficiency_tradeoff.png)
+
+[![Stride collapse audit and direct P3/P4/P5 head attribution with P5 knock-out results](assets/ablation/p5_head_attribution_and_knockout.png)](assets/ablation/p5_head_attribution_and_knockout.png)
+
+- **Interactive Executed Notebook:** [`notebooks/p5_pruning_and_pyramid_ablation.ipynb`](notebooks/p5_pruning_and_pyramid_ablation.ipynb)
+- **Full Technical Write-Up & 100-Epoch GPU Training Commands:** [`docs/benchmarks/p5_pruning_ablation.md`](docs/benchmarks/p5_pruning_ablation.md)
+- **Core Module, Runner & Unit Tests:** [`src/models/p5_study.py`](src/models/p5_study.py) · [`scripts/run_p5_study.py`](scripts/run_p5_study.py) · [`scripts/generate_p5_figures.py`](scripts/generate_p5_figures.py) · [`tests/test_p5_pruning.py`](tests/test_p5_pruning.py)
+- **New Pyramid Configs (`6` YAMLs):** [`configs/models/`](configs/models/) (`*-p34.yaml`, `*-p234.yaml`, `*-p234-lite.yaml`)
+
+*Scope note: All architecture metrics, stride statistics, and zero-retraining P5 knock-out numbers above are directly measured locally (`docs/benchmarks/p5_pruning_results.json`); full 100-epoch AI-TOD-v2 validation AP for the six new YAML configs requires GPU retraining using the exact CLI commands provided in the ablation write-up.*
 
 ## 1. Project Workflow
 
